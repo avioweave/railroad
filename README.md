@@ -2,6 +2,8 @@
 
 # AvioWeave Railroad
 
+[![AvioWeave Railroad: tracks, trestles and trains. A yellow diesel locomotive leads a freight train of boxcars across a steel trestle over a river gorge at sunset.](docs/social-preview-640.jpg)](docs/social-preview.jpg)
+
 ![A freight train of tank cars, covered hoppers and boxcars with graffiti crosses a long timber trestle over a dry valley.](docs/screenshots/hero.jpg)
 
 Procedural railroad models for three.js, all in one place: track (ballast, ties, rails, joints) that looks active,
@@ -116,5 +118,5 @@ fails on console errors or blank frames; look at `test/out/*.png`. `test/screens
 ## License
 
 Code: MIT (see [LICENSE](LICENSE)). three.js (MIT) is vendored for the demo in `docs/vendor`. The AvioWeave name and
-icon follow the [AvioWeave logo terms](https://github.com/avioweave/brand-kit/blob/main/TRADEMARKS.md). Railroad names,
+icon and the social preview images (`docs/social-preview*.jpg`) follow the [AvioWeave logo terms](https://github.com/avioweave/brand-kit/blob/main/TRADEMARKS.md). Railroad names,
 paint and reporting marks in the models are made up.
