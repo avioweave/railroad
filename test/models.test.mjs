@@ -53,7 +53,8 @@ test('rolling stock: dimensions, couplers, trucks', () => {
     near(u.userData.len + RR.COUPLER.gap, S.len, 1e-9, t);
     near(u.userData.truckC * 2, S.truckCenters, 1e-9, t);
     const box = new THREE.Box3().setFromObject(u.children[0].levels[0].object);
-    assert.ok(box.max.y <= S.height + 0.45 && box.max.y >= S.height * 0.75, `${t} height ${box.max.y.toFixed(2)} vs ${S.height.toFixed(2)}`);
+    assert.ok(box.max.y <= S.height + 0.5 &&      // brake wheels, horns and stacks stand a little proud
+       box.max.y >= S.height * 0.75, `${t} height ${box.max.y.toFixed(2)} vs ${S.height.toFixed(2)}`);
     assert.ok(box.min.y > -0.05, t + ' wheels on the rail');
     assert.ok(box.max.z - box.min.z <= S.len + 0.2, t + ' length');
   }

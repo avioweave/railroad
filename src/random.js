@@ -19,7 +19,7 @@ export function hash32(...v) {
 }
 
 /**
- * A stable seed for a place: hash of the world position quantized to `cell` metres plus a salt (the feature and the
+ * A stable seed for a place: hash of the world position quantized to `cell` meters plus a salt (the feature and the
  * caller's seed). Everything placed along the track takes its randomness from this, so a spot looks the same on every
  * visit whatever order chunks load in.
  */

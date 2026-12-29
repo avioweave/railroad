@@ -451,7 +451,7 @@ function buildSwitchParts(graph, sw, M, rail, H) {
   const legs = sw.legs.map((id) => graph.edges.get(id));
   const trunk = graph.edges.get(sw.trunk);
   const T = TURNOUTS[sw.number <= 9 ? 8 : sw.number <= 12 ? 10 : sw.number <= 17 ? 15 : 20] || TURNOUTS[10];
-  // a point d metres from the switch node along leg e, o metres to the left of travel away from the node
+  // a point d meters from the switch node along leg e, o meters to the left of travel away from the node
   const at = (e, d, o) => {
     const fromA = e.a === sw.node;
     const s = clamp(fromA ? d : e.path.length - d, 0, e.path.length);

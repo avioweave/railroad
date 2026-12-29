@@ -162,7 +162,7 @@ function couplers(P, half, y = COUPLER.height) {
   for (const s of [-1, 1]) {
     const z = s * half;
     P.box('steel', 0.3, 0.3, 0.7, 0, y, z + s * 0.15);                // coupler shank + knuckle
-    P.box('steel', 0.42, 0.34, 0.16, 0, y, z + s * 0.48);
+    P.box('steel', 0.42, 0.34, 0.16, 0, y, z + s * 0.42);
     P.cyl('hose', 0.035, 0.035, 0.55, 0.45, y - 0.15, z + s * 0.2, 0.6 * s, 0, 0, 6);
     P.box('steel', 1.4, 0.04, 0.04, -0.45, y + 0.35, z + s * 0.05);   // cut lever
   }
@@ -194,7 +194,8 @@ function road6Geometry() {
     P.box('glass', 2.7, 0.8, 0.06, 0, 3.95, -9.06);
     for (const z of [-11.15, 11.15]) {
       P.box('steel', 3.0, 0.9, 0.25, 0, 0.75, z);
-      P.box('steel', 0.3, 0.3, 0.7, 0, 1.0, z + Math.sign(z) * 0.4);
+      P.box('steel', 0.3, 0.3, 0.6, 0, COUPLER.height, z + Math.sign(z) * 0.2);       // coupler at the standard height
+      P.box('steel', 0.42, 0.34, 0.16, 0, COUPLER.height, z + Math.sign(z) * 0.42);
       for (const x of [-0.9, 0.9]) P.cyl('hose', 0.04, 0.04, 0.6, x, 1.0, z + Math.sign(z) * 0.1, 0.5 * Math.sign(z), 0, 0, 6);
     }
     P.box('steel', 3.0, 0.5, 0.4, 0, 0.45, -11.3, 0.6);
@@ -240,8 +241,8 @@ function roadSwitcherGeometry() {
     for (const s of [-1, 1]) {
       const z = s * half;
       P.box('steel', 3.0, 0.8, 0.22, 0, 0.95, z);                                     // pilot
-      P.box('steel', 0.3, 0.3, 0.7, 0, COUPLER.height, z + s * 0.35);
-      P.box('steel', 0.42, 0.34, 0.16, 0, COUPLER.height, z + s * 0.68);
+      P.box('steel', 0.3, 0.3, 0.6, 0, COUPLER.height, z + s * 0.2);                  // coupler shank
+      P.box('steel', 0.42, 0.34, 0.16, 0, COUPLER.height, z + s * 0.42);              // knuckle: face 0.5 m out
       for (const x of [-0.8, 0.8]) P.cyl('hose', 0.04, 0.04, 0.55, x, 1.0, z + s * 0.1, 0.5 * s, 0, 0, 6);
       for (const x of [-1, 1]) for (let k = 0; k < 3; k++) P.box('yellow', 0.5, 0.05, 0.25, x * 1.25, 0.55 + k * 0.32, z - s * 0.4);   // steps
       for (const x of [-1, 1]) P.box('lamp', 0.16, 0.16, 0.03, x * 1.05, 1.25, z + s * 0.12);                    // ditch lights
@@ -345,7 +346,7 @@ function carGeometry(kind, S) {
       for (const s of [-1, 1]) P.box('steel', 0.1, 0.3, len - 0.4, s * 1.5, 1.05, 0);   // side sills
       for (let z = -half + 1.2; z < half - 1; z += 1.5) for (const s of [-1, 1]) P.box('steel', 0.12, 0.12, 0.12, s * 1.52, 1.0, z);   // stake pockets
       P.box('load', 2.4, 1.1, len - 3.5, 0, 1.75, 0);                                 // lumber load
-      for (let z = -half + 2.5; z < half - 2; z += 2.6) P.box('black', 2.46, 1.14, 0.06, 0, 1.75, z);   // banding
+      for (let z = -half + 2.5; z < half - 2; z += 2.6) P.box('band', 2.46, 1.14, 0.06, 0, 1.75, z);   // banding
       P.add('steel', new THREE.TorusGeometry(0.3, 0.03, 6, 14), 0.6, 1.6, half - 0.3, Math.PI / 2, 0, 0);
     } else if (kind === 'gondola') {
       for (const s of [-1, 1]) P.box('body', 0.12, 1.5, len - 0.8, s * 1.5, 2.0, 0);
@@ -366,14 +367,14 @@ function carGeometry(kind, S) {
       P.box('steel', 2.9, 0.3, len - 0.4, 0, 1.15, 0);
       couplers(P, half);
       const bl = len - 3.6;
-      P.box('body', 2.95, 2.55, bl, 0, 2.6, 0);
-      P.box('roof', 3.1, 0.1, bl + 0.2, 0, 3.92, 0);
-      P.box('body', 2.3, 1.15, 2.6, 0, 4.5, 0);                                       // cupola
-      P.box('roof', 2.45, 0.1, 2.8, 0, 5.1, 0);
+      P.box('body', 2.95, 2.3, bl, 0, 2.45, 0);
+      P.box('roof', 3.1, 0.1, bl + 0.2, 0, 3.62, 0);
+      P.box('body', 2.3, 0.9, 2.6, 0, 4.1, 0);                                        // cupola
+      P.box('roof', 2.45, 0.1, 2.8, 0, 4.58, 0);
       for (const s of [-1, 1]) {
-        P.box('window', 0.02, 0.5, 1.8, s * 1.16, 4.55, 0);                            // cupola windows
-        P.box('window', 2.0, 0.5, 0.02, 0, 4.55, s * 1.31);
-        for (const z of [-bl / 3, bl / 3]) P.box('window', 0.02, 0.6, 0.6, s * 1.49, 3.0, z);   // body windows
+        P.box('window', 0.02, 0.45, 1.8, s * 1.16, 4.15, 0);                           // cupola windows
+        P.box('window', 2.0, 0.45, 0.02, 0, 4.15, s * 1.31);
+        for (const z of [-bl / 3, bl / 3]) P.box('window', 0.02, 0.6, 0.6, s * 1.49, 2.85, z);   // body windows
         P.box('window', 0.02, 1.7, 0.6, 0, 2.5, s * (bl / 2 + 0.01));                  // doors (end)
         P.box('door', 0.75, 1.9, 0.03, 0, 2.3, s * (bl / 2 + 0.02));
         P.box('deck', 2.8, 0.1, 1.7, 0, 1.35, s * (bl / 2 + 0.85));                    // end platforms
@@ -381,9 +382,9 @@ function carGeometry(kind, S) {
         P.box('safety', 2.7, 0.04, 0.04, 0, 2.4, s * (half - 0.15));
         P.box('safety', 0.04, 0.04, 1.6, -1.35, 2.4, s * (bl / 2 + 0.85)); P.box('safety', 0.04, 0.04, 1.6, 1.35, 2.4, s * (bl / 2 + 0.85));
         for (let k = 0; k < 3; k++) P.box('yellow', 0.6, 0.05, 0.25, s * 1.2 * 0 + 1.2, 0.55 + k * 0.3, s * (half - 0.5));
-        P.box('lamp', 0.12, 0.12, 0.05, 1.3, 3.6, s * (bl / 2 + 0.05));                // marker lamps
+        P.box('lamp', 0.12, 0.12, 0.05, 1.3, 3.35, s * (bl / 2 + 0.05));               // marker lamps
       }
-      P.cyl('steel', 0.1, 0.1, 0.6, -0.9, 4.2, bl / 3, 0, 0, 0, 8);                   // smoke jack
+      P.cyl('steel', 0.1, 0.1, 0.5, -0.9, 3.9, bl / 3, 0, 0, 0, 8);                   // smoke jack
     } else if (kind === 'coach') {
       // single-level coach: smooth body with a window band, end doors, diaphragms, skirts
       const bl = len - 0.6;
@@ -428,13 +429,14 @@ export function createCar(type, opts = {}) {
   const near = new THREE.Group();
   const geo = carGeometry(kind, S);
   const loadColor = kind === 'hopper' ? 0x111111 : kind === 'centerbeam' || kind === 'flatcar' ? 0xc8a46a : 0x5a4a3c;
-  const mats = { ...MAT, body: bodyMat(color), load: bodyMat(loadColor), deck: MAT.wood, door: bodyMat(kind === 'coach' ? 0x8f9296 : 0x6b2a20) };
+  const mats = { ...MAT, body: bodyMat(color), load: bodyMat(loadColor), deck: MAT.wood, band: MAT.black, door: bodyMat(kind === 'coach' ? 0x8f9296 : 0x6b2a20) };
   for (const [k, g] of Object.entries(geo)) {
-    if (k === 'load' && opts.load === false) continue;
+    if ((k === 'load' || k === 'band') && opts.load === false) continue;
     near.add(new THREE.Mesh(g, mats[k]));
   }
   if (kind === 'intermodal') {
-    for (const [y, h, c] of [[1.4, 2.6, CONTAINER[seed % 6]], [4.0, 2.9, CONTAINER[(seed + 3) % 6]]]) {
+    // double stack in the well: an 8 ft 6 in box on the well floor (about 9 in above the rail), a 9 ft 6 in high cube on top
+    for (const [y, h, c] of [[0.45, 2.59, CONTAINER[seed % 6]], [3.06, 2.9, CONTAINER[(seed + 3) % 6]]]) {
       const ct = new THREE.Mesh(new THREE.BoxGeometry(2.45, h, len - 2.2), bodyMat(c)); ct.position.y = y + h / 2; near.add(ct);
     }
   }
@@ -454,7 +456,7 @@ export function createCar(type, opts = {}) {
   near.add(ft, rt);
   const unit = unitShell(kind, S, near, color, kind === 'flatcar' ? 2.9 : S.height);
   unit.userData = { kind, len, truckC: S.truckCenters / 2, trucks: [ft, rt], couplerHeight: COUPLER.height, number, road, weathering,
-    lamps: kind === 'caboose' ? { markerL: [1.3, 3.6, half - 1.75], markerR: [-1.3, 3.6, half - 1.75] } : {} };
+    lamps: kind === 'caboose' ? { markerL: [1.3, 3.35, half - 1.75], markerR: [-1.3, 3.35, half - 1.75] } : {} };
   void mergeGeometries;
   return unit;
 }

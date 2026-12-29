@@ -5,7 +5,7 @@ import { usageOf } from './constants.js';
 
 const ACTIVITY = new Set(['active', 'light', 'disused', 'unknown']);
 
-/** Local equirectangular projection around (lon0, lat0): lon/lat -> [x east, z south] metres. */
+/** Local equirectangular projection around (lon0, lat0): lon/lat -> [x east, z south] meters. */
 export function localProjection(lon0, lat0) {
   const R = 6378137, k = Math.PI / 180;
   const c = Math.cos(lat0 * k);
@@ -53,7 +53,7 @@ export class RailGraph {
     for (const b of this.bridges) for (const id of b.edges) this.bridgeOf.set(id, b);
     return this;
   }
-  /** total track length, metres */
+  /** total track length, meters */
   get length() { let L = 0; for (const e of this.edges.values()) L += e.path.length; return L; }
 }
 
@@ -91,7 +91,7 @@ export function routeThrough(graph, startEdge, fromNode, lining = () => 0, maxEd
 
 /**
  * @param doc terrain rail/graph.json or the sim's railnet.json (or an already-built RailGraph)
- * @param opts.project (lon, lat) -> [x, z] for lon/lat graphs (default: local projection around the graph centre)
+ * @param opts.project (lon, lat) -> [x, z] for lon/lat graphs (default: local projection around the graph center)
  * @param opts.height (x, z) -> y formation level for lon/lat graphs (default 0)
  * @param opts.includeReview keep unconfirmed detected track
  * @param opts.spline 'none' keeps the edge points as they are (default for projected graphs, which are already

@@ -38,7 +38,7 @@ export class LightRig {
   }
   get(name) { return this.lights.find((l) => l.name === name); }
   set(name, on) { for (const l of this.lights) if (l.name === name || l.name.startsWith(name + ':')) l.on = on; }
-  update(t, camera, viewH = 800) {
+  update(t, camera, viewH = globalThis.innerHeight || 800) {
     const cam = camera.position;
     const pxAngle = ((camera.fov || 60) * DEG) / Math.max(200, viewH);
     const wp = new THREE.Vector3(), lp = new THREE.Vector3();

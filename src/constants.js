@@ -1,5 +1,5 @@
 // Published dimensions the models are built from. Every number cites its source in docs/ACCURACY.md (look up the
-// key). Inches and feet are converted here once, so the builders work in metres.
+// key). Inches and feet are converted here once, so the builders work in meters.
 
 export const IN = 0.0254;
 export const FT = 0.3048;
@@ -32,7 +32,7 @@ export const TRACK = {
   ballastShoulder: 12 * IN,           // beyond the tie ends
   ballastSlope: 2,                    // horizontal : vertical
   trackCenters: 14 * FT,              // 4.27 m between parallel main tracks
-  /** gauge limits by FRA track class (49 CFR 213.53): [min, max] in metres */
+  /** gauge limits by FRA track class (49 CFR 213.53): [min, max] in meters */
   gaugeLimits: { 1: [56 * IN, 58 * IN], 2: [56 * IN, 57.75 * IN], 3: [56 * IN, 57.75 * IN], 4: [56 * IN, 57.5 * IN], 5: [56 * IN, 57.5 * IN] },
   /** minimum non-defective crossties per 39 ft of tangent track by FRA class (49 CFR 213.109) */
   minTiesPer39ft: { 1: 5, 2: 8, 3: 8, 4: 12, 5: 12 },
@@ -59,7 +59,7 @@ export const COUPLER = { max: 34.5 * IN, min: 31.5 * IN, height: 33.5 * IN, gap:
  */
 export const ROLLING_STOCK = {
   'road-switcher': { len: 59.17 * FT, truckCenters: 34 * FT, height: 15.5 * FT, width: 10.29 * FT, wheel: 40 * IN, wheelbase: 9 * FT, axles: 2 },
-  'road-6': { len: 22.3, truckCenters: 13.8, height: 4.6, width: 3.1, wheel: 40 * IN, wheelbase: 2.0, axles: 3 },
+  'road-6': { len: 23.3, truckCenters: 13.8, height: 4.6, width: 3.1, wheel: 40 * IN, wheelbase: 2.0, axles: 3 },
   boxcar: { len: 57 * FT, truckCenters: 40.83 * FT, height: 15.5 * FT, width: 10 * FT + 8 * IN, wheel: 36 * IN, wheelbase: 70 * IN, axles: 2 },
   hopper: { len: 53.08 * FT, truckCenters: 40.5 * FT, height: 12.67 * FT, width: 10.5 * FT, wheel: 36 * IN, wheelbase: 70 * IN, axles: 2 },
   'covered-hopper': { len: 59.83 * FT, truckCenters: 46.25 * FT, height: 15.42 * FT, width: 10 * FT + 8 * IN, wheel: 36 * IN, wheelbase: 70 * IN, axles: 2 },
@@ -69,7 +69,7 @@ export const ROLLING_STOCK = {
   caboose: { len: 41 * FT, truckCenters: 24 * FT, height: 15 * FT, width: 10 * FT, wheel: 36 * IN, wheelbase: 66 * IN, axles: 2 },
   coach: { len: 85.33 * FT, truckCenters: 59.5 * FT, height: 12.7 * FT, width: 10.5 * FT, wheel: 36 * IN, wheelbase: 8.5 * FT, axles: 2 },
   centerbeam: { len: 22.0, truckCenters: 17.4, height: 4.9, width: 3.1, wheel: 36 * IN, wheelbase: 70 * IN, axles: 2 },
-  intermodal: { len: 21.0, truckCenters: 16.4, height: 5.6, width: 3.1, wheel: 36 * IN, wheelbase: 70 * IN, axles: 2 },
+  intermodal: { len: 21.0, truckCenters: 16.4, height: 20.17 * FT, width: 3.1, wheel: 36 * IN, wheelbase: 70 * IN, axles: 2 },
 };
 
 /** Grade crossing devices (MUTCD 11th edition, Part 8). */

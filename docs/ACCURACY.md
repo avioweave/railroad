@@ -46,6 +46,7 @@ guard rails opposite it 1 7/8 in (flangeway) inside the running rail, and long s
 | Coach 85 ft 4 in long, truck centers 59 ft 6 in, 12 ft 8 in high, 10 ft 6 in wide | `coach` | single-level intercity coach (Amfleet class) [10] |
 | Hopper, covered hopper, tank, flat, gondola, caboose | their entries | typical cars of each type; approximate |
 | `road-6` | 22.3 m body, 13.8 m truck centers | kept from AvioWeave Sim's 6-axle unit (approximate) |
+| Double-stack well car: 20 ft 2 in to the top of the stack (8 ft 6 in box under a 9 ft 6 in high cube) | `intermodal` | AAR Plate H height, typical container heights; approximate |
 
 Paint schemes and reporting marks are made up (WCVR / WCVX, "Warren County Valley Railway"). No real railroad logos.
 

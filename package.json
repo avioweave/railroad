@@ -1,6 +1,6 @@
 {
   "name": "@avioweave/railroad",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "AvioWeave Railroad: procedural three.js railroad models and builders: track (ballast, ties, rails) with active / light / disused wear, turnouts, bumpers, signals, grade crossing gear, trackside buildings, timber and steel trestles that follow a curve, and rolling stock. Part of the AvioWeave family.",
   "type": "module",
   "main": "src/index.js",

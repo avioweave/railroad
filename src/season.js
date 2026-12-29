@@ -42,7 +42,7 @@ float rrHash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.3
   {
     float up = clamp(vRrUp, 0.0, 1.0);
     if (uRrLeaves > 0.001) {
-      // leaves: small rotated cells, each holding one leaf a little off its centre
+      // leaves: small rotated cells, each holding one leaf a little off its center
       vec2 q = mat2(0.8, -0.6, 0.6, 0.8) * vRrWorld.xz / 0.07;
       vec2 c = floor(q);
       float h = rrHash(c);

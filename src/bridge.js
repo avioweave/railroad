@@ -53,7 +53,7 @@ export function buildBridge(path, info = {}, heightFn = (x, z, y) => y - 8, opts
     P.beam('steel', R(A, 2.45, y(A, 0.2)), R(A, 2.45, y(A, 1.25)), 0.06, 0.06);
   }
   if (truss) {
-    // Pratt panels over the main span(s): verticals, chords, end posts, diagonals toward the centre, top struts and
+    // Pratt panels over the main span(s): verticals, chords, end posts, diagonals toward the center, top struts and
     // lateral X bracing
     const H = 7.5, W = 2.75, Pn = 7.5;
     const tLen = L > 120 ? L * 0.7 : L, t0 = (L - tLen) / 2;

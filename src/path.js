@@ -1,7 +1,7 @@
 // Track centerlines: arc-length sampled polylines in three.js world axes (x east, y up, z south). y is the formation
 // level (TRACK.railTop below the top of rail). Pure math: no three.js objects.
 
-/** Centripetal Catmull-Rom through points (alpha 0.5), `step` metres apart. Returns [[x, y, z], ...]. */
+/** Centripetal Catmull-Rom through points (alpha 0.5), `step` meters apart. Returns [[x, y, z], ...]. */
 export function catmullRom(pts, step = 2) {
   if (pts.length < 3) return linearResample(pts, step);
   const out = [];
@@ -50,7 +50,7 @@ export class TrackPath {
   /**
    * @param points [[x, y, z]] / [{x, y, z}] / [[x, z]] (y = 0)
    * @param opts.spline 'catmull' (default) | 'linear' | 'none' (keep the points as they are)
-   * @param opts.step resampling step, metres (default 2)
+   * @param opts.step resampling step, meters (default 2)
    */
   constructor(points, opts = {}) {
     let pts = points.map(toArr).filter((p) => p.every(Number.isFinite));
@@ -135,7 +135,7 @@ export class TrackPath {
     return best;
   }
 
-  /** points every `step` metres (or the stored samples when step is falsy), as [[x, y, z]] */
+  /** points every `step` meters (or the stored samples when step is falsy), as [[x, y, z]] */
   points(step) {
     if (!step) return Array.from({ length: this.n }, (_, i) => [this.x[i], this.y[i], this.z[i]]);
     const n = Math.max(1, Math.round(this.length / step));
@@ -150,7 +150,7 @@ export class TrackPath {
     return new TrackPath(pts, { spline: 'none' });
   }
 
-  /** a parallel path d metres to the left (negative = right) */
+  /** a parallel path d meters to the left (negative = right) */
   offset(d) {
     const pts = [];
     for (let i = 0; i < this.n; i++) { const [tx, tz] = this.tangentAt(i); pts.push([this.x[i] + tz * d, this.y[i], this.z[i] - tx * d]); }
