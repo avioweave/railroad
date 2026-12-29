@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AvioWeave Railroad</title>
+<meta name="description" content="Procedural three.js railroad models: track with active, light and disused wear, turnouts, signals, crossing gates, trestles, depots and rolling stock.">
+<meta property="og:title" content="AvioWeave Railroad">
+<meta property="og:description" content="Procedural three.js railroad models: track, turnouts, signals, crossing gates, trestles, depots and rolling stock.">
+<link rel="icon" href="brand/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<link rel="stylesheet" href="demo.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }</script>
+</head>
+<body>
+<canvas id="scene" tabindex="0" aria-label="3D view of the railroad models"></canvas>
+<p class="nogl" hidden>This browser can't draw 3D (no WebGL 2), so the railroad can't be shown.</p>
+<a class="home" href="https://avioweave.github.io/" title="AvioWeave: all libraries"><img src="brand/favicon-32.png" width="22" height="22" alt="">AvioWeave</a>
+<form id="panel" aria-label="Scene options">
+  <h1>AvioWeave Railroad</h1>
+  <label>Track <select id="layout">
+    <option value="curve">curve</option><option value="straight">straight</option><option value="s">S curve</option>
+    <option value="turnout">turnout</option><option value="crossover">crossover</option><option value="yard">yard ladder</option>
+  </select></label>
+  <label>Usage <select id="usage"><option>active</option><option>light</option><option>disused</option></select></label>
+  <label>Ties <select id="ties"><option>wood</option><option>concrete</option></select></label>
+  <label>Season <select id="season"><option value="summer">summer</option><option value="fall">fall leaves</option><option value="winter">snow</option></select></label>
+  <label>Trestle <select id="trestle"><option value="none">none</option><option value="timber">timber</option><option value="steel">steel</option></select></label>
+  <label>Signal <select id="aspect"></select></label>
+  <label>Head <select id="sigtype"><option value="color-light">color-light</option><option value="searchlight">searchlight</option></select></label>
+  <label>Train <select id="consist">
+    <option value="freight">freight</option><option value="local">local + caboose</option><option value="passenger">passenger</option><option value="coal">unit coal</option>
+  </select></label>
+  <label>Speed <input id="speed" type="range" min="0" max="80" value="30"> <output id="speedOut">30 km/h</output></label>
+  <label>Light <select id="time"><option value="day">day</option><option value="dusk">dusk</option><option value="night">night</option></select></label>
+  <label>Quality <select id="quality"><option>low</option><option selected>medium</option><option>high</option></select></label>
+  <label>View <select id="view">
+    <option value="overview">overview</option><option value="trackside">trackside</option><option value="detail">ties close up</option>
+    <option value="crossing">crossing</option><option value="signal">signal</option><option value="trestle">trestle</option>
+    <option value="depot">depot</option><option value="switch">switch</option><option value="chase">follow the train</option><option value="altitude">altitude</option>
+  </select></label>
+  <div class="buttons">
+    <button type="button" id="run">Pause train</button>
+    <button type="button" id="throw">Throw switch</button>
+  </div>
+  <p class="stats" id="stats" aria-live="off"></p>
+</form>
+<script type="module" src="demo.js"></script>
+</body>
+</html>
