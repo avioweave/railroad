@@ -17,14 +17,14 @@ function crossbuckTexture(tracks) {
     drawText(img, 'RAILROAD', 10, 18, 3, [20, 20, 20, 255]);
     drawText(img, 'CROSSING', 136, 18, 3, [20, 20, 20, 255]);
     return img;
-  });
+  }, { flipY: true });
 }
 function plaqueTexture(tracks) {
   return cachedTexture('tracks:' + tracks, () => {
     const img = blankImage(128, 48, [244, 244, 238, 255]);
     drawText(img, `${tracks} TRACKS`, 8, 14, 2, [20, 20, 20, 255]);
     return img;
-  });
+  }, { flipY: true });
 }
 function gateTexture() {
   return cachedTexture('gatearm', () => {
@@ -78,11 +78,14 @@ export function createCrossing(opts = {}) {
     const cbm = lambert(0xffffff, { map: crossbuckTexture(tracks), side: THREE.DoubleSide });
     for (const a of [Math.PI / 4, -Math.PI / 4]) {
       const b = new THREE.Mesh(new THREE.PlaneGeometry(C.crossbuck.blade[0], C.crossbuck.blade[1]), cbm);
-      b.position.set(0, cbY, 0.09 + (a > 0 ? 0.005 : 0)); b.rotation.z = a; dev.add(b);
+      // flush on the mast's own axis (z = 0), not offset in front of it: the mast radius is 0.07 m, so the old
+      // 0.09 m forward offset left the blade's plane clear of the post's surface -- a visible sliver of gap at
+      // any oblique angle. A small +-0.005 epsilon still keeps the two crossed blades from z-fighting each other.
+      b.position.set(0, cbY, a > 0 ? 0.005 : -0.005); b.rotation.z = a; dev.add(b);
     }
     if (tracks > 1) {
       const pl = new THREE.Mesh(new THREE.PlaneGeometry(27 * IN, 9 * IN), lambert(0xffffff, { map: plaqueTexture(tracks), side: THREE.DoubleSide }));
-      pl.position.set(0, cbY - 0.75, 0.09); dev.add(pl);
+      pl.position.set(0, cbY - 0.75, 0); dev.add(pl);
     }
     if (lights) {
       const fy = C.flasher.height;

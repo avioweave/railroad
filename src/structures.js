@@ -17,7 +17,7 @@ function signTexture(text, w, h, fg = [16, 16, 16, 255], bg = [244, 244, 238, 25
     const sc = Math.max(1, Math.floor(Math.min((w * 0.84) / Math.max(...lines.map(textWidth)), (h * 0.8) / (lines.length * 9))));
     lines.forEach((ln, i) => drawText(img, ln, Math.floor((w - textWidth(ln) * sc) / 2), Math.floor((h - lines.length * 9 * sc) / 2 + i * 9 * sc + sc), sc, fg));
     return img;
-  });
+  }, { flipY: true });
 }
 
 function signBoard(text, w, h, tex) {

@@ -22,7 +22,11 @@ export function makeTexture(img, opts = {}) {
   t.generateMipmaps = true;
   t.anisotropy = opts.anisotropy ?? 4;
   if (opts.srgb !== false) t.colorSpace = THREE.SRGBColorSpace;
-  t.flipY = false;
+  // raster images here are drawn top-down (row 0 = top); the library's default keeps DataTexture's flipY off so
+  // v=0 maps to the stored row 0 (several callers, e.g. weedImage, rely on that to orient their content). Text
+  // textures (crossbuck, signs) need the opposite: pass { flipY: true } for those so the string reads upright
+  // and left-to-right instead of rotated 180 degrees (each glyph individually mirrored and upside down).
+  t.flipY = opts.flipY ?? false;
   t.needsUpdate = true;
   return t;
 }
