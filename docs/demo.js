@@ -96,8 +96,18 @@ function buildLayout() {
     if (e && s0 > 1 && s1 < e.path.length - 1) {
       const br = splitEdge(graph, features.trestleEdge, s0, s1);
       if (start.edge === features.trestleEdge) start = { ...start, edge: features.trestleEdge + '/a' };
+      const structure = S.trestle === 'steel' ? 'steel-trestle' : 'trestle';
       const c = line.at((features.trestle[0] + features.trestle[1]) / 2);
-      graph.bridges.push({ id: 'trestle', edges: [br], length: s1 - s0, structure: S.trestle === 'steel' ? 'steel-trestle' : 'trestle', spans: 1, at: [c.x, c.z] });
+      graph.bridges.push({ id: 'trestle', edges: [br], length: s1 - s0, structure, spans: 1, at: [c.x, c.z] });
+      // at a turnout, the diverging leg shares the same span (same arc-length offset from the switch node as the
+      // straight leg): without its own bridge span it would render as plain ballast over the bridge's footprint
+      if (L === 'turnout') {
+        const de = graph.edges.get('diverging');
+        if (de && s0 > 1 && s1 < de.path.length - 1) {
+          const brD = splitEdge(graph, 'diverging', s0, s1);
+          graph.bridges.push({ id: 'trestle-diverging', edges: [brD], length: s1 - s0, structure, spans: 1, at: [c.x, c.z] });
+        }
+      }
       graph.link();
       trestle = { s0: features.trestle[0], s1: features.trestle[1], center: c };
     }
@@ -347,12 +357,15 @@ function writeHash() {
 }
 function set(o) {
   const rebuild = ['layout', 'usage', 'ties', 'trestle', 'quality', 'consist', 'sigtype'].some((k) => k in o && o[k] !== S[k]);
+  const firstBuild = !W.group;
   Object.assign(S, o);
-  if (rebuild || !W.group) { rebuildWorld(); look(S.view); }
-  if ('season' in o) { W.layer.setSeason(SEASON[S.season]); if (!rebuild) { rebuildWorld(); look(S.view); } }
+  // only snap the camera to a canned view on the very first build or an explicit view change: rebuilding the
+  // world for any other control (layout, usage, ties, season, ...) must preserve the user's OrbitControls view
+  if (rebuild || firstBuild) { rebuildWorld(); if (firstBuild) look(S.view); }
+  if ('season' in o) { W.layer.setSeason(SEASON[S.season]); if (!rebuild) rebuildWorld(); }
   if ('aspect' in o && S.aspect !== 'auto') W.signal.setAspect(S.aspect);
   if ('time' in o) applyTime();
-  if ('view' in o && !rebuild) look(S.view);
+  if ('view' in o) look(S.view);
   syncUI(); writeHash();
 }
 for (const k of ['layout', 'usage', 'ties', 'season', 'trestle', 'aspect', 'sigtype', 'consist', 'time', 'quality', 'view'])
