@@ -115,6 +115,29 @@ fails on console errors or blank frames; look at `test/out/*.png`. `test/screens
 - Superelevation (cant) on curves and a track-class speed table.
 - Texture LODs for rolling stock and a merged far tier for long trains.
 
+### Lewis's wishlist (filed as issues, 2026-12-30)
+
+Real-world railroad features and polish items from Lewis, each filed as its own issue:
+
+- [#6](https://github.com/avioweave/railroad/issues/6) Engine house / roundhouse with turntable (inside + outside arc views)
+- [#2](https://github.com/avioweave/railroad/issues/2) X-crossing / diamond: tracks crossing each other at grade
+- [#10](https://github.com/avioweave/railroad/issues/10) Movable (swing or lift) bridge over water for boat passage
+- [#15](https://github.com/avioweave/railroad/issues/15) Water tank for steam locomotive servicing
+- [#17](https://github.com/avioweave/railroad/issues/17) Lineside mail bag pickup post
+- [#7](https://github.com/avioweave/railroad/issues/7) Small-scale quarry/industrial coal train (Warren Heritage Society reference)
+- [#18](https://github.com/avioweave/railroad/issues/18) Overgrown/grass-covered static-display track visual variant
+- [#14](https://github.com/avioweave/railroad/issues/14) Portable clamp-on rail derail safety device (curved, orange)
+- [#13](https://github.com/avioweave/railroad/issues/13) Steam locomotive with tender (coal car)
+- [#19](https://github.com/avioweave/railroad/issues/19) Per-part close-up inspector camera mode for every asset type
+- [#3](https://github.com/avioweave/railroad/issues/3) Tunnels through mountains
+- [#12](https://github.com/avioweave/railroad/issues/12) Short overpass bridges: road-under-rail grade separation (pedestrian/1-lane/2-lane)
+- [#5](https://github.com/avioweave/railroad/issues/5) Rail-under-road grade separation (skinny train passage under a road)
+- [#16](https://github.com/avioweave/railroad/issues/16) Ballast texture/geometry realism (less pattern-y, softer edges)
+- [#8](https://github.com/avioweave/railroad/issues/8) Grade-crossing road-to-rail level transition realism
+- [#4](https://github.com/avioweave/railroad/issues/4) Pavement markings and advance warning signage before crossings
+- [#9](https://github.com/avioweave/railroad/issues/9) Crossing gate arm motor sound
+- [#11](https://github.com/avioweave/railroad/issues/11) Rail expansion-joint wheel-clack sound tied to heat
+
 ## License
 
 Code: MIT (see [LICENSE](LICENSE)). three.js (MIT) is vendored for the demo in `docs/vendor`. The AvioWeave name and
