@@ -2,6 +2,9 @@
 
 # AvioWeave Railroad
 
+<img src="icon.svg" width="72" height="72" alt="icon" align="right">
+
+
 [![AvioWeave Railroad: tracks, trestles and trains. A yellow diesel locomotive leads a freight train of boxcars across a steel trestle over a river gorge at sunset.](docs/social-preview-640.jpg)](docs/social-preview.jpg)
 
 ![A freight train of tank cars, covered hoppers and boxcars with graffiti crosses a long timber trestle over a dry valley.](docs/screenshots/hero.jpg)
