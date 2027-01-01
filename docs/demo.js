@@ -31,7 +31,7 @@ sun.position.set(-300, 420, 260);
 scene.add(hemi, sun);
 
 // ---------------------------------------------------------------------------------------------- options
-const S = { layout: 'curve', usage: 'active', ties: 'wood', season: 'summer', trestle: 'timber', aspect: 'clear', sigtype: 'color-light',
+const S = { layout: 'curve', usage: 'active', ties: 'wood', rail: '136RE', season: 'summer', trestle: 'timber', aspect: 'clear', sigtype: 'color-light',
   consist: 'freight', speed: 30, time: 'day', quality: 'medium', view: 'overview', running: true };
 for (const [k, v] of new URLSearchParams(location.hash.slice(1))) if (k in S) S[k] = k === 'speed' ? +v : k === 'running' ? v !== '0' : v;
 for (const a of Object.keys(RR.SIGNAL_ASPECTS)) { const o = document.createElement('option'); o.value = a; o.textContent = RR.SIGNAL_ASPECTS[a].name.toLowerCase(); $('aspect').append(o); }
@@ -40,6 +40,17 @@ for (const a of Object.keys(RR.SIGNAL_ASPECTS)) { const o = document.createEleme
 // ---------------------------------------------------------------------------------------------- layouts
 const SEASON = { summer: { snow: 0, leaves: 0 }, fall: { snow: 0, leaves: 0.8 }, winter: { snow: 0.85, leaves: 0 } };
 const QUARTER_MILE = RR.HORN.whistlePost;
+
+// bridge structure for each "Bridge" choice, and a depth/span-length profile matching its real scale: trestles
+// cross deep valleys, a deck girder or concrete box is a short span over a creek, a through truss a river.
+const BRIDGE = {
+  none: null,
+  timber: { structure: 'trestle', depth: 14, spanLength: 14 },
+  steel: { structure: 'steel-trestle', depth: 24, spanLength: 30 },
+  'deck-girder': { structure: 'deck-girder', depth: 6, spanLength: 25 },
+  'through-truss': { structure: 'through-truss', depth: 11, spanLength: 70 },
+  'concrete-box': { structure: 'concrete-box', depth: 4, spanLength: 9 },
+};
 
 function singleGraph(path) {
   return RR.graphFrom({ a: [path.x[0], path.y[0], path.z[0]], b: [path.x[path.n - 1], path.y[path.n - 1], path.z[path.n - 1]] },
@@ -88,7 +99,8 @@ function buildLayout() {
   }
   const line = RR.routeThrough(graph, start.edge, start.node, () => 0).path;
   let trestle = null;
-  if (S.trestle !== 'none' && features.trestle) {
+  const bridge = BRIDGE[S.trestle] ?? BRIDGE.timber;
+  if (bridge && features.trestle) {
     // the trestle edge's own arc lengths: the line and the edge share the start up to the switch
     const e = graph.edges.get(features.trestleEdge);
     const off = features.trestleEdge === 'straight' ? 520 : 0;
@@ -96,16 +108,17 @@ function buildLayout() {
     if (e && s0 > 1 && s1 < e.path.length - 1) {
       const br = splitEdge(graph, features.trestleEdge, s0, s1);
       if (start.edge === features.trestleEdge) start = { ...start, edge: features.trestleEdge + '/a' };
-      const structure = S.trestle === 'steel' ? 'steel-trestle' : 'trestle';
+      const structure = bridge.structure;
+      const spans = Math.max(1, Math.round((s1 - s0) / bridge.spanLength));
       const c = line.at((features.trestle[0] + features.trestle[1]) / 2);
-      graph.bridges.push({ id: 'trestle', edges: [br], length: s1 - s0, structure, spans: 1, at: [c.x, c.z] });
+      graph.bridges.push({ id: 'trestle', edges: [br], length: s1 - s0, structure, spans, at: [c.x, c.z] });
       // at a turnout, the diverging leg shares the same span (same arc-length offset from the switch node as the
       // straight leg): without its own bridge span it would render as plain ballast over the bridge's footprint
       if (L === 'turnout') {
         const de = graph.edges.get('diverging');
         if (de && s0 > 1 && s1 < de.path.length - 1) {
           const brD = splitEdge(graph, 'diverging', s0, s1);
-          graph.bridges.push({ id: 'trestle-diverging', edges: [brD], length: s1 - s0, structure, spans: 1, at: [c.x, c.z] });
+          graph.bridges.push({ id: 'trestle-diverging', edges: [brD], length: s1 - s0, structure, spans, at: [c.x, c.z] });
         }
       }
       graph.link();
@@ -119,7 +132,7 @@ function buildLayout() {
 function makeGround(layout) {
   const pts = layout.line.points(20);
   const T = layout.trestle;
-  const D = S.trestle === 'steel' ? 24 : 14, R = 66;
+  const D = (BRIDGE[S.trestle] ?? BRIDGE.timber).depth, R = 66;
   const distTrack = (x, z) => { let d = Infinity; for (const p of pts) d = Math.min(d, (p[0] - x) ** 2 + (p[2] - z) ** 2); return Math.sqrt(d); };
   const ground = (x, z) => {
     let y = -0.55 + 0.18 * Math.sin(x * 0.07) * Math.cos(z * 0.05);
@@ -211,7 +224,7 @@ function rebuildWorld() {
   const ground = makeGround(layout);
   W.groundFn = ground.fn;
   G.add(ground.mesh);
-  const layer = RR.buildTrack(layout.graph, { usage: S.usage, ties: S.ties, quality: S.quality, season: SEASON[S.season], ground: ground.fn, seed: 7 });
+  const layer = RR.buildTrack(layout.graph, { usage: S.usage, ties: S.ties, rail: S.rail, quality: S.quality, season: SEASON[S.season], ground: ground.fn, seed: 7 });
   // the layout's own usage: graph edges come in active; apply the chosen usage to all of them
   for (const t of layer.tracks) t.e.usage = S.usage;
   G.add(layer.group);
@@ -344,7 +357,7 @@ function applyTime() {
 
 // ---------------------------------------------------------------------------------------------- UI
 function syncUI() {
-  for (const k of ['layout', 'usage', 'ties', 'season', 'trestle', 'aspect', 'sigtype', 'consist', 'time', 'quality', 'view']) $(k).value = S[k];
+  for (const k of ['layout', 'usage', 'ties', 'rail', 'season', 'trestle', 'aspect', 'sigtype', 'consist', 'time', 'quality', 'view']) $(k).value = S[k];
   $('speed').value = S.speed; $('speedOut').textContent = `${S.speed} km/h`;
   $('run').textContent = S.running ? 'Pause train' : 'Run train';
   $('throw').disabled = !W.layout?.switchNode;
@@ -352,11 +365,11 @@ function syncUI() {
 }
 function writeHash() {
   const p = new URLSearchParams();
-  for (const k of ['layout', 'usage', 'ties', 'season', 'trestle', 'aspect', 'consist', 'time', 'quality', 'view']) p.set(k, S[k]);
+  for (const k of ['layout', 'usage', 'ties', 'rail', 'season', 'trestle', 'aspect', 'consist', 'time', 'quality', 'view']) p.set(k, S[k]);
   history.replaceState(null, '', '#' + p);
 }
 function set(o) {
-  const rebuild = ['layout', 'usage', 'ties', 'trestle', 'quality', 'consist', 'sigtype'].some((k) => k in o && o[k] !== S[k]);
+  const rebuild = ['layout', 'usage', 'ties', 'rail', 'trestle', 'quality', 'consist', 'sigtype'].some((k) => k in o && o[k] !== S[k]);
   const firstBuild = !W.group;
   Object.assign(S, o);
   // only snap the camera to a canned view on the very first build or an explicit view change: rebuilding the
@@ -368,7 +381,7 @@ function set(o) {
   if ('view' in o) look(S.view);
   syncUI(); writeHash();
 }
-for (const k of ['layout', 'usage', 'ties', 'season', 'trestle', 'aspect', 'sigtype', 'consist', 'time', 'quality', 'view'])
+for (const k of ['layout', 'usage', 'ties', 'rail', 'season', 'trestle', 'aspect', 'sigtype', 'consist', 'time', 'quality', 'view'])
   $(k).addEventListener('change', () => set({ [k]: $(k).value }));
 $('speed').addEventListener('input', () => { S.speed = +$('speed').value; $('speedOut').textContent = `${S.speed} km/h`; });
 $('run').addEventListener('click', () => { S.running = !S.running; W.train.parked = !S.running; syncUI(); });

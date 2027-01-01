@@ -66,6 +66,12 @@ await shot('05-detail-disused', { usage: 'disused', view: 'detail' });
 await shot('06-trackside-disused', { view: 'trackside' });
 await shot('07-trestle-timber', { usage: 'active', view: 'trestle' });
 await shot('08-trestle-steel', { trestle: 'steel', view: 'trestle' });
+await shot('08b-bridge-deck-girder', { trestle: 'deck-girder', view: 'trestle' });
+await shot('08c-bridge-through-truss', { trestle: 'through-truss', view: 'trestle' });
+await shot('08d-bridge-concrete-box', { trestle: 'concrete-box', view: 'trestle' });
+await shot('08e-rail-115RE', { trestle: 'timber', rail: '115RE', view: 'detail' });
+await shot('08f-rail-90ASCE', { rail: '90ASCE', view: 'detail' });
+await shot('08g-rail-136RE', { rail: '136RE', view: 'detail' });
 // crossing: run the train toward it until the gates are down
 await page.evaluate(() => { const d = window.demo; d.set({ trestle: 'timber', view: 'crossing', aspect: 'clear' }); d.S.running = true; d.W.train.s = d.W.layout.features.crossing - 300; });
 const cross = await shot('09-crossing-gates', { view: 'crossing' }, 24);
