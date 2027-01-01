@@ -72,3 +72,25 @@ These are real, honestly-scoped gaps — left alone rather than faked with a sla
   just doesn't yet look as soft/irregular as Lewis wants.
 
 None of these were faked with a cosmetic stand-in; they stay as explicit, named gaps.
+
+## Re-audit (2027-01-01, org-wide signs/caverns/railroad/parks cross-audit)
+
+Re-verified the breadth-audit findings above are still accurate (28/28 unit tests pass, the 30-view
+browser check above still renders clean) and checked two things not covered by that earlier pass:
+
+1. **Live Pages demo** loaded in a real browser with injected error hooks: zero console errors.
+2. **Bug found and fixed**: `package.json`'s `test:browser` script `require()`s `playwright`
+   directly, but `devDependencies` only listed `three` — `playwright` was never declared. A fresh
+   `npm install` on any new clone left the README-documented `npm run test:browser` command
+   failing with `Cannot find module 'playwright'`, even though the unit suite (`npm test`, which
+   doesn't touch Playwright) passed cleanly and gave no hint anything was wrong. Fixed by adding
+   `"playwright": "^1.66.1"` to `devDependencies`. Verified with a completely fresh clone (no local
+   cache reuse): `npm install` now pulls `playwright` automatically, and `npm run test:browser`
+   reruns clean — all 30 views, 0 console errors.
+3. **Signs-catalog cross-check**: this repo does not import `@avioweave/signs`. Its own
+   `src/structures.js` builds whistle-post/milepost/signal-mast signage independently. See
+   `avioweave/signs`' own `AUDIT.md` for the full cross-repo finding (the signs catalog is
+   currently an orphan library nothing in the org calls into yet) — flagged there for Lewis's
+   decision, not treated as a bug in this repo.
+
+No other bugs found in this pass.
